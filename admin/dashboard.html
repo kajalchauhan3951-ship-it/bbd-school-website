@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - B.B.D School</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+.admin-box{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.admin-box input,
+.admin-box textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.admin-box button{
+    padding:12px 25px;
+    background:#003366;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.event-card{
+    background:white;
+    margin:20px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.event-card img{
+    width:100%;
+    max-width:400px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Admin Dashboard</h1>
+</header>
+
+<section class="admin-box">
+
+<h2>Add School Event</h2>
+
+<input
+type="text"
+id="eventName"
+placeholder="Event Name">
+
+<textarea
+id="eventDesc"
+placeholder="Event Description">
+</textarea>
+
+<input
+type="file"
+id="imageUpload"
+accept="image/*">
+
+<button id="addEventBtn">
+Add Event
+</button>
+
+<br><br>
+
+<button id="logoutBtn">
+Logout
+</button>
+
+</section>
+
+<h2 style="padding-left:20px;">
+All Events
+</h2>
+
+<div id="galleryPreview"></div>
+
+<script>
+
+if(localStorage.getItem("adminLoggedIn")!=="true"){
+window.location.href="../admin-login.html";
+}
+
+document.getElementById("logoutBtn").onclick=function(){
+localStorage.removeItem("adminLoggedIn");
+window.location.href="../index.html";
+};
+
+const gallery=document.getElementById("galleryPreview");
+
+document.getElementById("addEventBtn").addEventListener("click",function(){
+
+const eventName=document.getElementById("eventName").value;
+const eventDesc=document.getElementById("eventDesc").value;
+const file=document.getElementById("imageUpload").files[0];
+
+if(!eventName || !eventDesc || !file){
+alert("Please fill all fields");
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+let events=
+JSON.parse(localStorage.getItem("schoolEvents")) || [];
+
+events.push({
+name:eventName,
+desc:eventDesc,
+image:e.target.result
+});
+
+localStorage.setItem(
+"schoolEvents",
+JSON.stringify(events)
+);
+
+location.reload();
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+function showEvents(){
+
+let events=
+JSON.parse(localStorage.getItem("schoolEvents")) || [];
+
+gallery.innerHTML="";
+
+events.forEach(event=>{
+
+gallery.innerHTML += `
+<div class="event-card">
+<h2>${event.name}</h2>
+<p>${event.desc}</p>
+<img src="${event.image}">
+</div>
+`;
+
+});
+
+}
+
+showEvents();
+
+</script>
+
+</body>
+</html>

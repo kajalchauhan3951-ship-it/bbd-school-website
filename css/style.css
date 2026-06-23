@@ -1,0 +1,284 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* HEADER */
+
+header{
+    background:#003366;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-box img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    background:white;
+}
+
+.logo-box h1{
+    font-size:28px;
+}
+
+.logo-box h3{
+    color:#ffd700;
+}
+
+#menuBtn{
+    background:#ffd700;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:5px;
+}
+
+/* MENU */
+
+#sideMenu{
+    background:white;
+    text-align:center;
+    padding:15px;
+    border-bottom:2px solid #ddd;
+}
+
+#sideMenu a{
+    text-decoration:none;
+    color:#003366;
+    font-weight:bold;
+    margin:10px;
+    display:inline-block;
+}
+
+#sideMenu a:hover{
+    color:red;
+}
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(to right,#0052cc,#0080ff);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+/* SECTIONS */
+
+section{
+    padding:50px 10%;
+}
+
+section h2{
+    color:#003366;
+    margin-bottom:20px;
+    border-left:6px solid #ffd700;
+    padding-left:10px;
+}
+
+.about,
+.principal,
+.director,
+.gallery,
+.notice,
+.contact,
+.rating{
+    background:white;
+    margin:20px auto;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+/* FACILITIES */
+
+.facilities{
+    background:white;
+    border-radius:10px;
+    margin:20px auto;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.facilities ul{
+    list-style:none;
+}
+
+.facilities li{
+    padding:10px;
+    font-size:18px;
+}
+
+/* LOGIN */
+
+.login-section{
+    text-align:center;
+}
+
+.student-btn,
+.admin-btn{
+    padding:15px 35px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.student-btn{
+    background:#28a745;
+    color:white;
+}
+
+.admin-btn{
+    background:#dc3545;
+    color:white;
+}
+
+/* RATING */
+
+.rating{
+    text-align:center;
+}
+
+.stars{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.rating textarea{
+    width:100%;
+    max-width:600px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.rating button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    background:#003366;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* NOTICE */
+
+.notice marquee{
+    font-size:20px;
+    color:red;
+    font-weight:bold;
+}
+
+/* CONTACT */
+
+.contact p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .logo-box{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .logo-box h1{
+        font-size:20px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    section{
+        padding:25px;
+    }
+}
+.login-form{
+    width:90%;
+    max-width:500px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.login-form h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login-form input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.login-form button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#captchaBox{
+    background:#eee;
+    padding:10px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+    letter-spacing:5px;
+}
