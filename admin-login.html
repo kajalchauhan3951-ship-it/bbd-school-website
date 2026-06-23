@@ -1,43 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Login</title>
-    <link rel="stylesheet" href="css/style.css">
+<title>Admin Login</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<section class="login-form">
+<h1>Admin Login</h1>
 
-    <h1>🔐 Admin Login</h1>
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
 
-    <form id="adminForm">
+<button onclick="login()">Login</button>
 
-        <input type="text"
-               id="username"
-               placeholder="Username"
-               required>
-
-        <input type="password"
-               id="password"
-               placeholder="Password"
-               required>
-
-        <div id="captchaBox"></div>
-
-        <input type="text"
-               id="captchaInput"
-               placeholder="Enter CAPTCHA"
-               required>
-
-        <button type="submit">
-            Login
-        </button>
-
-    </form>
-
-</section>
-
-<script src="js/admin-login.js"></script>
+<script>
+function login(){
+if(u.value=="bbd" && p.value=="123"){
+localStorage.setItem("admin","true");
+window.location="admin/dashboard.html";
+}else alert("Wrong");
+}
+</script>
 
 </body>
 </html>

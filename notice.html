@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notices</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Notice Board</h1>
+
+<div id="noticeBox"></div>
+
+<script>
+let notices = JSON.parse(localStorage.getItem("notices")) || [];
+let box = document.getElementById("noticeBox");
+
+notices.forEach(n => {
+box.innerHTML += `<p>📢 ${n}</p>`;
+});
+</script>
+
+</body>
+</html>

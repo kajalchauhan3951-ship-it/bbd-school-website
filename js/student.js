@@ -1,35 +1,19 @@
-let captcha =
-Math.random()
-.toString(36)
-.substring(2,8)
-.toUpperCase();
+let captcha = Math.random().toString(36).substring(2, 8).toUpperCase();
 
-document.getElementById("captchaBox")
-.innerHTML = captcha;
+document.getElementById("captchaBox").innerText = captcha;
 
-document
-.getElementById("studentForm")
-.addEventListener("submit", function(e){
+document.getElementById("studentForm").addEventListener("submit", function(e){
+  e.preventDefault();
 
-e.preventDefault();
+  let input = document.getElementById("captchaInput").value;
 
-let userCaptcha =
-document
-.getElementById("captchaInput")
-.value;
-
-if(userCaptcha !== captcha){
+  if(input !== captcha){
     alert("Wrong CAPTCHA");
     return;
-}
+  }
 
-localStorage.setItem(
-"studentLoggedIn",
-"true"
-);
+  localStorage.setItem("studentLoggedIn", "true");
 
-alert("Login Successful");
-
-window.location.href="index.html";
-
+  alert("Login Success");
+  window.location.href = "index.html";
 });
